@@ -6,7 +6,7 @@ public class CartService
 
     public decimal CalculateTotal()
     {
-        return Items.Sum(i => i.Price * i.Quantity);
+        return Items.Where(i => i.Quantity > 0).Sum(i => i.Price * i.Quantity);
     }
 }
 
