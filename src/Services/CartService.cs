@@ -4,7 +4,10 @@ public class CartService
 {
     public List<CartItem> Items { get; } = new();
 
-    // TODO: add a method that totals the items in the cart
+    public decimal CalculateTotal()
+    {
+        return Items.Where(i => i.IsActive).Sum(i => i.Price * i.Quantity);
+    }
 }
 
 public record CartItem(string Name, decimal Price, int Quantity, bool IsActive = true);
